@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeerLink 11 | Tutorías entre Pares 11.°</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (CDN para prototipado rápido) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuración de Tailwind para paleta de colores personalizada -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E3A8A',   /* Azul Académico */
+                        secondary: '#10B981', /* Verde Éxito */
+                        bglight: '#F8FAFC',   /* Fondo Neutro */
+                        textdark: '#1E293B',  /* Texto Principal */
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'heading': ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Iconos de Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        h1, h2, h3, .font-heading {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Sombras suaves para las tarjetas y transiciones */
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+        .card-shadow:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transform: translateY(-4px);
+        }
+        /* Animación de entrada suave */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+    <!-- Navegación Fija (Sticky Nav) -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#inicio" aria-label="Ir a Inicio" class="flex items-center gap-2 text-primary font-heading font-bold text-2xl focus:outline-none focus:ring-2 focus:ring-primary rounded-lg p-1">
+                <i data-lucide="book-open-check" class="text-secondary w-8 h-8"></i>
+                PeerLink 11
+            </a>
+            
+            <!-- Menú de Navegación (Escritorio) -->
+            <nav aria-label="Navegación principal" class="hidden md:flex space-x-8 text-sm font-medium text-gray-600">
+                <a href="#inicio" class="hover:text-primary transition-colors focus:outline-none focus:text-primary rounded">Inicio</a>
+                <a href="#nosotros" class="hover:text-primary transition-colors focus:outline-none focus:text-primary rounded">Quiénes Somos</a>
+                <a href="#servicios" class="hover:text-primary transition-colors focus:outline-none focus:text-primary rounded">Servicios</a>
+                <a href="#contacto" class="hover:text-primary transition-colors focus:outline-none focus:text-primary rounded">Contacto</a>
+                <a href="#creditos" class="hover:text-primary transition-colors focus:outline-none focus:text-primary rounded">Créditos</a>
+            </nav>
+
+            <!-- Botón CTA -->
+            <a href="#contacto" aria-label="Agendar Tutoría" class="hidden md:inline-flex bg-primary hover:bg-blue-900 text-white font-medium px-5 py-2 rounded-lg transition-all hover:shadow-md focus:outline-none focus:ring-4 focus:ring-blue-300 items-center gap-2">
+                Agendar Tutoría
+            </a>
+
+            <!-- Menú Móvil (Icono estático para prototipo) -->
+            <button aria-label="Abrir menú" class="md:hidden text-gray-600 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary rounded-lg p-1">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- Sección: Inicio (Hero) -->
+        <section id="inicio" class="pt-24 pb-16 md:pt-32 md:pb-24 px-6 relative overflow-hidden fade-in">
+            <div class="container mx-auto max-w-6xl flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2 space-y-6 z-10">
+                    <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm font-semibold tracking-wide">
+                        Proyecto Escolar 11.°
+                    </span>
+                    <h1 class="text-4xl md:text-5xl font-bold leading-tight text-textdark">
+                        Conecta con el conocimiento. <br>
+                        <span class="text-primary">Aprende entre pares.</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 max-w-lg">
+                        PeerLink 11 es la plataforma estudiantil que conecta a estudiantes que necesitan refuerzo académico con tutores pares expertos de su misma institución. Aprendizaje dinámico, empático y accesible.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <a href="#servicios" class="bg-primary hover:bg-blue-900 text-white text-center font-medium px-8 py-3 rounded-lg transition-all hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-blue-300">
+                            Explorar Servicios
+                        </a>
+                        <a href="#contacto" class="bg-white border-2 border-gray-200 hover:border-secondary hover:text-secondary hover:shadow-md text-gray-700 text-center font-medium px-8 py-3 rounded-lg transition-all focus:outline-none focus:ring-4 focus:ring-green-100">
+                            Agendar Prueba
+                        </a>
+                    </div>
+                </div>
+                <!-- Imagen Hero Placholder simulando una foto libre -->
+                <div class="md:w-1/2 w-full h-64 md:h-96 bg-gray-200 rounded-2xl overflow-hidden relative card-shadow border border-gray-100 flex items-center justify-center text-gray-400">
+                     <!-- Imagen con referencia local y texto alternativo descriptivo para accesibilidad -->
+                     <img src="./assets/imagen-hero-estudiantes.jpg" alt="Dos estudiantes trabajando colaborativamente en un entorno escolar" class="w-full h-full object-cover opacity-90 transition-transform duration-700 hover:scale-105" onerror="this.src='https://placehold.co/800x600/e2e8f0/64748b?text=Imagen+Local+Aqui'">
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Quiénes Somos -->
+        <section id="nosotros" class="py-20 bg-white px-6 fade-in">
+            <div class="container mx-auto max-w-5xl text-center">
+                <h2 class="text-3xl font-bold mb-6 text-primary">Creado por estudiantes, para estudiantes</h2>
+                <p class="text-gray-600 mb-10 text-lg max-w-3xl mx-auto">
+                    Fundado en 2026 como un proyecto de desarrollo web escolar, PeerLink 11 nace de la necesidad de transformar el estudio independiente en una comunidad colaborativa. Creemos firmemente que nadie explica mejor un concepto complejo que un compañero que acaba de superarlo.
+                </p>
+                
+                <!-- Misión y Visión (Nuevas) -->
+                <div class="flex flex-col md:flex-row gap-8 mb-16 text-left">
+                    <div class="bg-blue-50/50 p-8 rounded-2xl flex-1 border border-blue-100 card-shadow hover:-translate-y-1 transition-transform">
+                        <h3 class="text-xl font-bold text-primary mb-3 flex items-center gap-2">
+                            <i data-lucide="target" class="w-6 h-6"></i> Nuestra Misión
+                        </h3>
+                        <p class="text-gray-700 text-sm leading-relaxed">Democratizar el acceso al refuerzo académico dentro de la institución, fomentando la solidaridad, el respeto y la construcción conjunta del conocimiento entre estudiantes de diferentes grados.</p>
+                    </div>
+                    <div class="bg-green-50/50 p-8 rounded-2xl flex-1 border border-green-100 card-shadow hover:-translate-y-1 transition-transform">
+                        <h3 class="text-xl font-bold text-secondary mb-3 flex items-center gap-2">
+                            <i data-lucide="eye" class="w-6 h-6"></i> Nuestra Visión
+                        </h3>
+                        <p class="text-gray-700 text-sm leading-relaxed">Ser reconocidos en 2027 como la principal red de apoyo escolar de la institución, reduciendo significativamente la reprobación y cultivando líderes estudiantiles a través de la enseñanza par.</p>
+                    </div>
+                </div>
+
+                <!-- Estadísticas Visuales (Nuevas) -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16 border-y border-gray-100 py-10">
+                    <div class="text-center group">
+                        <span class="block text-4xl font-heading font-bold text-primary mb-1 group-hover:scale-110 transition-transform">25+</span>
+                        <span class="text-sm text-gray-500 font-medium">Tutores Activos</span>
+                    </div>
+                    <div class="text-center group">
+                        <span class="block text-4xl font-heading font-bold text-secondary mb-1 group-hover:scale-110 transition-transform">120h</span>
+                        <span class="text-sm text-gray-500 font-medium">Tutorías Impartidas</span>
+                    </div>
+                    <div class="text-center group">
+                        <span class="block text-4xl font-heading font-bold text-primary mb-1 group-hover:scale-110 transition-transform">4</span>
+                        <span class="text-sm text-gray-500 font-medium">Áreas de Estudio</span>
+                    </div>
+                    <div class="text-center group">
+                        <span class="block text-4xl font-heading font-bold text-secondary mb-1 group-hover:scale-110 transition-transform">100%</span>
+                        <span class="text-sm text-gray-500 font-medium">Confidencialidad</span>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="p-6 bg-bglight rounded-xl card-shadow">
+                        <i data-lucide="users" class="w-10 h-10 text-secondary mx-auto mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">Empatía Académica</h3>
+                        <p class="text-gray-500 text-sm">Hablamos el mismo idioma. Entendemos las presiones y métodos de nuestra propia institución.</p>
+                    </div>
+                    <div class="p-6 bg-bglight rounded-xl card-shadow">
+                        <i data-lucide="shield-check" class="w-10 h-10 text-secondary mx-auto mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">Entorno Seguro</h3>
+                        <p class="text-gray-500 text-sm">Tutorías dentro del marco institucional, protegiendo siempre la identidad y los datos.</p>
+                    </div>
+                    <div class="p-6 bg-bglight rounded-xl card-shadow">
+                        <i data-lucide="trending-up" class="w-10 h-10 text-secondary mx-auto mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">Resultados Reales</h3>
+                        <p class="text-gray-500 text-sm">Mejora tus calificaciones con metodologías prácticas diseñadas para aprobar.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Servicios -->
+        <section id="servicios" class="py-20 bg-bglight px-6">
+            <div class="container mx-auto max-w-6xl">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold mb-4 text-primary">Nuestras Áreas de Tutoría</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Selecciona el área donde necesitas apoyo. Nuestros tutores pares están capacitados para brindarte asistencia virtual o presencial.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Tarjeta 1 -->
+                    <div class="bg-white rounded-2xl p-8 card-shadow hover:-translate-y-1 transition-transform border border-gray-100">
+                        <div class="bg-blue-100 w-14 h-14 rounded-lg flex items-center justify-center mb-6">
+                            <i data-lucide="calculator" class="w-8 h-8 text-primary"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">Matemáticas y Cálculo</h3>
+                        <p class="text-gray-600 mb-6 text-sm line-clamp-3">Álgebra, trigonometría, cálculo pre-universitario y preparación para pruebas de estado. Dictado por expertos del área de exactas.</p>
+                        <div class="flex justify-between items-center mt-auto">
+                            <span class="text-secondary font-bold text-lg">Gratis*</span>
+                            <span class="text-xs text-gray-400">*Intercambio escolar</span>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2 -->
+                    <div class="bg-white rounded-2xl p-8 card-shadow hover:-translate-y-1 transition-transform border border-gray-100 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-secondary text-white text-xs font-bold px-3 py-1 rounded-bl-lg">Más Solicitado</div>
+                        <div class="bg-green-100 w-14 h-14 rounded-lg flex items-center justify-center mb-6">
+                            <i data-lucide="microscope" class="w-8 h-8 text-secondary"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">Ciencias Naturales</h3>
+                        <p class="text-gray-600 mb-6 text-sm line-clamp-3">Física mecánica, química orgánica y biología celular explicadas de forma práctica, con simuladores web y resolución de talleres.</p>
+                        <div class="flex justify-between items-center mt-auto">
+                            <span class="text-secondary font-bold text-lg">Gratis*</span>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 3 -->
+                    <div class="bg-white rounded-2xl p-8 card-shadow hover:-translate-y-1 transition-transform border border-gray-100">
+                        <div class="bg-purple-100 w-14 h-14 rounded-lg flex items-center justify-center mb-6">
+                            <i data-lucide="languages" class="w-8 h-8 text-purple-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">Idiomas y Tecnología</h3>
+                        <p class="text-gray-600 mb-6 text-sm line-clamp-3">Inglés conversacional, gramática avanzada y bases de programación web (HTML/CSS) para proyectos integradores.</p>
+                        <div class="flex justify-between items-center mt-auto">
+                            <span class="text-secondary font-bold text-lg">Gratis*</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Testimonios (Nueva) -->
+        <section class="py-20 bg-primary px-6 text-white overflow-hidden fade-in">
+            <div class="container mx-auto max-w-5xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-4 font-heading">Lo que dicen nuestros compañeros</h2>
+                    <p class="text-blue-200">El impacto real del aprendizaje colaborativo en nuestra institución.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Testimonio 1 -->
+                    <div class="bg-white/10 p-8 rounded-2xl backdrop-blur-sm border border-white/20 relative card-shadow">
+                        <i data-lucide="quote" class="absolute top-6 right-6 w-8 h-8 text-white/20"></i>
+                        <p class="text-blue-50 italic mb-6">"Estaba a punto de reprobar física, pero mi tutor de 11.° me explicó los vectores con ejemplos de videojuegos. Pasé de 2.0 a 4.5 en el examen final."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-blue-300 rounded-full flex items-center justify-center text-primary font-bold text-xl">M</div>
+                            <div>
+                                <p class="font-bold">Martín G.</p>
+                                <p class="text-sm text-blue-200">Estudiante de 10.°</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonio 2 -->
+                    <div class="bg-white/10 p-8 rounded-2xl backdrop-blur-sm border border-white/20 relative card-shadow">
+                        <i data-lucide="quote" class="absolute top-6 right-6 w-8 h-8 text-white/20"></i>
+                        <p class="text-blue-50 italic mb-6">"Ser tutora me ayudó a repasar para mis pruebas de estado mientras apoyaba a otros. Es una experiencia que te forma como líder."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-green-300 rounded-full flex items-center justify-center text-green-900 font-bold text-xl">L</div>
+                            <div>
+                                <p class="font-bold">Laura S.</p>
+                                <p class="text-sm text-blue-200">Tutora Voluntaria 11.°</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Contacto -->
+        <section id="contacto" class="py-20 bg-white px-6 border-b border-gray-200 fade-in">
+            <div class="container mx-auto max-w-4xl flex flex-col md:flex-row gap-12 bg-primary rounded-3xl overflow-hidden card-shadow">
+                
+                <div class="md:w-1/2 p-10 md:p-12 text-white flex flex-col justify-center">
+                    <h2 class="text-3xl font-bold mb-4 font-heading">¡Empieza a mejorar tus notas hoy!</h2>
+                    <p class="text-blue-100 mb-8">
+                        Solicita tu tutoría y te conectaremos con el compañero ideal. 
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-secondary"></i>
+                            <span>Respuesta en menos de 24h</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-secondary"></i>
+                            <span>Aprobación de docentes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:w-1/2 bg-white p-10 md:p-12">
+                    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6 rounded-r-lg">
+                        <p class="text-sm text-yellow-800 font-medium">
+                            <i data-lucide="alert-triangle" class="w-4 h-4 inline mr-1"></i>
+                            Nota: Por seguridad escolar, no utilices datos personales reales. Este es un formulario simulado.
+                        </p>
+                    </div>
+
+                    <form id="formSimulado" class="space-y-5">
+                        <div>
+                            <label for="alias" class="block text-sm font-medium text-gray-700 mb-1">Nombre Ficticio / Alias</label>
+                            <input id="alias" type="text" required placeholder="Ej: Estudiante11" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-4 focus:ring-blue-100 focus:border-primary outline-none transition-shadow" aria-required="true">
+                        </div>
+                        <div>
+                            <label for="materia" class="block text-sm font-medium text-gray-700 mb-1">Materia de Interés</label>
+                            <select id="materia" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-4 focus:ring-blue-100 focus:border-primary outline-none transition-shadow" aria-required="true">
+                                <option value="">Selecciona una materia...</option>
+                                <option value="matematicas">Matemáticas / Cálculo</option>
+                                <option value="ciencias">Ciencias Naturales</option>
+                                <option value="idiomas">Idiomas / Tecnología</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="mensaje" class="block text-sm font-medium text-gray-700 mb-1">Mensaje de Consulta</label>
+                            <textarea id="mensaje" rows="3" placeholder="Describe brevemente el tema que necesitas reforzar..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-4 focus:ring-blue-100 focus:border-primary outline-none transition-shadow" aria-required="true"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-secondary hover:bg-green-600 text-white font-bold py-3 px-4 rounded-lg transition-all hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-green-200 flex justify-center items-center gap-2 mt-2">
+                            Enviar Solicitud Simulada <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Créditos y Licencias (Publicación Ética) -->
+        <section id="creditos" class="py-16 bg-bglight px-6 fade-in">
+            <div class="container mx-auto max-w-5xl">
+                <h2 class="text-2xl font-bold mb-2 text-primary text-center">Transparencia y Derechos de Autor</h2>
+                <p class="text-gray-600 text-center mb-8">En cumplimiento con las normativas de publicación ética, detallamos los recursos utilizados en este prototipo.</p>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left bg-white rounded-lg overflow-hidden shadow-sm border border-gray-200">
+                        <thead class="bg-primary text-white">
+                            <tr>
+                                <th class="py-3 px-4 text-sm font-semibold" scope="col">Recurso</th>
+                                <th class="py-3 px-4 text-sm font-semibold" scope="col">Autor / Fuente</th>
+                                <th class="py-3 px-4 text-sm font-semibold" scope="col">Licencia / Permiso</th>
+                                <th class="py-3 px-4 text-sm font-semibold" scope="col">Cambios</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm divide-y divide-gray-100 text-gray-700">
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="py-3 px-4 font-medium">Logotipo PeerLink 11</td>
+                                <td class="py-3 px-4">Equipo 11.°</td>
+                                <td class="py-3 px-4"><span class="bg-green-100 text-green-800 py-1 px-2 rounded text-xs font-bold">Autoría Propia</span></td>
+                                <td class="py-3 px-4">Diseño original.</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="py-3 px-4 font-medium">Imagen Cabecera</td>
+                                <td class="py-3 px-4">Archivo Local / Pexels</td>
+                                <td class="py-3 px-4"><span class="bg-blue-100 text-blue-800 py-1 px-2 rounded text-xs font-bold">CC0 / Uso libre</span></td>
+                                <td class="py-3 px-4">Referencia local y optimización.</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="py-3 px-4 font-medium">Iconografía UI</td>
+                                <td class="py-3 px-4">Lucide Icons (CDN)</td>
+                                <td class="py-3 px-4"><span class="bg-blue-100 text-blue-800 py-1 px-2 rounded text-xs font-bold">ISC License</span></td>
+                                <td class="py-3 px-4">Color adaptado al tema.</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-3 px-4 font-medium">Tipografías</td>
+                                <td class="py-3 px-4">Google Fonts API</td>
+                                <td class="py-3 px-4"><span class="bg-blue-100 text-blue-800 py-1 px-2 rounded text-xs font-bold">OFL (Open Font)</span></td>
+                                <td class="py-3 px-4">Ninguno (uso estándar).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-textdark text-gray-400 py-8 text-center text-sm">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p>&copy; 2026 PeerLink 11. Proyecto de Prototipo Web - Grado 11.°</p>
+            <p class="md:mt-0 flex items-center gap-2 justify-center"><i data-lucide="heart" class="w-4 h-4 text-secondary"></i> Diseñado con propósitos educativos.</p>
+        </div>
+    </footer>
+
+    <!-- Script de Inicialización y Lógica Simulada -->
+    <script>
+        // Inicializar iconos de Lucide
+        lucide.createIcons();
+
+        // Lógica del Formulario Simulado
+        document.getElementById('formSimulado').addEventListener('submit', function(event) {
+            // Prevenir el envío real del formulario (recarga de página)
+            event.preventDefault();
+            
+            // Mostrar una alerta de éxito simulada
+            alert('¡Excelente! La solicitud simulada ha sido "enviada" correctamente. \n\nRecuerda que esto es un prototipo escolar y no se han guardado ni transmitido datos reales.');
+            
+            // Limpiar el formulario
+            this.reset();
+        });
+    </script>
+</body>
+</html>
